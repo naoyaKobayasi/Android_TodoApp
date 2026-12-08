@@ -41,9 +41,21 @@ public class MainActivity extends AppCompatActivity {
 
         buttonAdd.setOnClickListener(v -> {
             String task = editTask.getText().toString();
+            if (task.isEmpty()) {
+                Toast.makeText(this,"タスクを入力してください",Toast.LENGTH_SHORT).show();
+                return;
+            }
             tasks.add(task);
             adapter.notifyDataSetChanged();
             editTask.setText("");
+        });
+
+        listView.setOnItemLongClickListener((parent,view,position,id) -> {
+            String task = tasks.get(position);
+            tasks.remove(position);
+            adapter.notifyDataSetChanged();
+            Toast.makeText(this,task + "を削除しました",Toast.LENGTH_SHORT).show();
+            return true;
         });
     }
 }
